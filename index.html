@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Computer — Single Page</title>
+  <meta name="description" content="Single-page HTML/CSS with a computer illustration" />
+  <style>
+    :root{
+      --bg: #0f1724;
+      --card: #0b1220;
+      --accent: #3b82f6;
+      --muted: #94a3b8;
+      --glass: rgba(255,255,255,0.04);
+      --radius: 14px;
+      --maxw: 1000px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color-scheme: dark;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%; margin:0; background: linear-gradient(180deg,#071024 0%, var(--bg) 100%); color: #e6eef8}
+    .wrap{min-height:100vh; display:flex; align-items:center; justify-content:center; padding:40px;}
+    .card{
+      width:100%; max-width:var(--maxw);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius); padding:28px;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+      display:grid; grid-template-columns: 1fr 420px; gap:24px;
+      align-items:center;
+    }
+
+    .left h1{margin:0 0 8px; font-size:28px; letter-spacing:-0.3px;}
+    .left p.lead{margin:0 0 16px; color:var(--muted); line-height:1.5}
+    .features{display:flex; gap:12px; flex-wrap:wrap; margin-top:16px;}
+    .chip{background:var(--glass); padding:10px 14px; border-radius:10px; font-size:13px; color:var(--muted);}
+    .btn{
+      display:inline-block; margin-top:12px; padding:10px 14px; border-radius:10px;
+      background: linear-gradient(90deg,var(--accent), #60a5fa);
+      color:white; text-decoration:none; font-weight:600;
+      box-shadow: 0 6px 18px rgba(59,130,246,0.14);
+    }
+
+    .right{
+      display:flex; align-items:center; justify-content:center;
+    }
+    .device{
+      width:100%; max-width:380px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px; padding:18px; border:1px solid rgba(255,255,255,0.03);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.02), 0 10px 30px rgba(2,6,23,0.6);
+    }
+    .screen{
+      background: linear-gradient(180deg,#001827 0%, #002b3a 100%);
+      border-radius:10px; padding:18px; min-height:210px; display:flex; align-items:center; justify-content:center; color:#cfe9ff;
+      position:relative; overflow:hidden;
+    }
+    .stand{height:34px; display:flex; align-items:center; justify-content:center; margin-top:14px;}
+    .base{height:8px; border-radius:6px; background:linear-gradient(90deg,#071830,#0a2740); box-shadow: 0 6px 18px rgba(2,6,23,0.6);}
+
+    .screen .content { text-align:center; }
+    .screen h2{margin:0 0 6px;font-size:18px}
+    .screen p{margin:0; font-size:13px; color:rgba(207,233,255,0.85)}
+
+    /* responsive */
+    @media (max-width:920px){
+      .card{grid-template-columns: 1fr; padding:20px;}
+      .right{margin-top:6px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main" aria-labelledby="title">
+      <div class="left">
+        <h1 id="title">Workstation — CSR Desktop</h1>
+        <p class="lead">A single-page demo that displays a stylized computer mockup. Use this as a placeholder for documentation, lab reports, or to preview how a locked CSR desktop might look.</p>
+
+        <div class="features" aria-hidden="false">
+          <span class="chip">Custom Wallpaper</span>
+          <span class="chip">AppLocker Controls</span>
+          <span class="chip">GPO Managed</span>
+          <span class="chip">Browser Only</span>
+        </div>
+
+        <p style="margin-top:14px; color:var(--muted)">Tip: Replace the content inside the "screen" area with a screenshot of your actual CSR homepage, or link this page in your documentation.</p>
+
+        <a class="btn" href="#" onclick="alert('This is a static demo — replace with your link')">Open Homepage (Demo)</a>
+      </div>
+
+      <div class="right">
+        <div class="device" aria-hidden="false">
+          <div class="screen" role="img" aria-label="Computer screen showing CSR homepage">
+            <div class="content">
+              <!-- SVG icon + text inside the screen -->
+              <svg width="76" height="76" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="margin-bottom:8px">
+                <rect x="1" y="3" width="22" height="14" rx="2" stroke="rgba(195,220,255,0.15)" stroke-width="1.2" fill="rgba(0,10,20,0.25)"></rect>
+                <rect x="4.5" y="6.5" width="15" height="2" rx="1" fill="#a5d8ff"></rect>
+                <rect x="4.5" y="10.5" width="15" height="1.2" rx="0.6" fill="rgba(255,255,255,0.06)"></rect>
+                <circle cx="6" cy="12.2" r="0.5" fill="#8ecfff"></circle>
+              </svg>
+
+              <h2>CSR Homepage</h2>
+              <p>Only approved tools. Browser locked to company intranet.</p>
+            </div>
+          </div>
+
+          <div class="stand" aria-hidden="true">
+            <div style="width:70%; height:6px; border-radius:6px; background:linear-gradient(90deg,#071830,#0a2740);"></div>
+          </div>
+          <div class="base" aria-hidden="true" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</body>
+</html>
